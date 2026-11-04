@@ -1,20 +1,13 @@
-import Tag from "./tag";
+import { FormParams } from "./types";
+import Form from "./form";
 
-console.log(new Tag("br").toString());
-// <br>
+class HexletCode {
+    public static formFor(template: Record<string, string>, params: FormParams, cb: (f: Form) => void): string {
+        const form = new Form(template, params);
+        cb(form);
+        
+        return form.toString();
+    }
+}
 
-console.log(new Tag("img", { src: "path/to/image" }).toString());
-// <img src="path/to/image">
-
-console.log(new Tag("input", { type: "submit", value: "Save" }).toString());
-// <input type="submit" value="Save">
-
-// Для парных тегов надо придумать как лучше
-console.log(new Tag("label", {}, "Email").toString());
-// <label>Email</label>
-
-console.log(new Tag("label", { for: "email" }, "Email").toString());
-// <label for="email">Email</label>
-
-console.log(new Tag("div").toString());
-// <div></div>
+export default HexletCode;
