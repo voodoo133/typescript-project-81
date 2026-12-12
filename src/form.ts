@@ -22,7 +22,7 @@ class Form {
     }
 
     public toString() {
-        return new Tag("form", { action: this.params.url ?? '#', method: this.params.method ?? 'post' }, this.innerHtml).toString();
+        return new Tag("form", { method: this.params.method ?? 'post', action: this.params.url ?? '#' }, this.innerHtml).toString();
     }
 
     private getFieldHtml(tag: string, name: string, value: string, fieldParams?: FieldParams) {

@@ -9,11 +9,11 @@ const readFixture = (name: string) => readFileSync(getFixturePath(name), 'utf-8'
 const template = { name: 'rob', job: 'hexlet', gender: 'm' };
 
 test("render empty form", () => {
-  expect(HexletCode.formFor(template, {}, () => { })).toBe('<form action="#" method="post"></form>');
+  expect(HexletCode.formFor(template, {}, () => { })).toBe('<form method="post" action="#"></form>');
 });
 
 test("render empty form with params", () => {
-  expect(HexletCode.formFor(template, { url: '/users' }, () => { })).toBe('<form action="/users" method="post"></form>');
+  expect(HexletCode.formFor(template, { url: '/users' }, () => { })).toBe('<form method="post" action="/users"></form>');
 });
 
 test("form with two fields", () => {
