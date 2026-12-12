@@ -9,11 +9,11 @@ const readFixture = (name: string) => readFileSync(getFixturePath(name), 'utf-8'
 const template = { name: 'rob', job: 'hexlet', gender: 'm' };
 
 test("render empty form", () => {
-  expect(HexletCode.formFor(template, {}, () => {})).toBe('<form action="#" method="post"></form>');
+  expect(HexletCode.formFor(template, {}, () => { })).toBe('<form action="#" method="post"></form>');
 });
 
 test("render empty form with params", () => {
-  expect(HexletCode.formFor(template, { url: '/users' }, () => {})).toBe('<form action="/users" method="post"></form>');
+  expect(HexletCode.formFor(template, { url: '/users' }, () => { })).toBe('<form action="/users" method="post"></form>');
 });
 
 test("form with two fields", () => {
@@ -45,3 +45,22 @@ test("non‑existent field in the template", () => {
   }))
     .toThrow("Field 'age' does not exist in the template.")
 });
+
+test("form field with default submit", () => {
+  expect(HexletCode.formFor(template, { method: 'post' }, (f) => {
+    f.input('name');
+    f.input('job', { as: 'textarea' });
+    f.submit();
+  }))
+    .toBe(readFixture('form-submit-default.html'));
+});
+
+test("form field with named submit", () => {
+  expect(HexletCode.formFor(template, { method: 'post' }, (f) => {
+    f.input('name');
+    f.input('job', { as: 'textarea' });
+    f.submit('Wow');
+  }))
+    .toBe(readFixture('form-submit-with-name.html'));
+});
+

@@ -17,19 +17,35 @@ class Form {
         this.innerHtml += this.getFieldHtml(tag, fieldName, this.template[fieldName], fieldParams);
     }
 
+    public submit(value: string = "Save") {
+        this.innerHtml += new Tag('input', { type: 'submit', value });
+    }
+
     public toString() {
         return new Tag("form", { action: this.params.url ?? '#', method: this.params.method ?? 'post' }, this.innerHtml).toString();
     }
 
     private getFieldHtml(tag: string, name: string, value: string, fieldParams?: FieldParams) {
+        let html = this.getLabelHtml(name, name.at(0)?.toUpperCase() + name.slice(1));
+
         switch (tag) {
             case 'textarea':
-                return this.getTextareaHtml(name, value, fieldParams);
+                html += this.getTextareaHtml(name, value, fieldParams);
+
+                break;
 
             case 'input':
             default:
-                return this.getInputHtml(name, value, fieldParams);
+                html += this.getInputHtml(name, value, fieldParams);
+
+                break;
         }
+
+        return html;
+    }
+
+    private getLabelHtml(forAttr: string, value: string) {
+        return new Tag('label', { for: forAttr }, value).toString();
     }
 
     private getInputHtml(name: string, value: string, fieldParams?: FieldParams) {
