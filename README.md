@@ -105,6 +105,7 @@ const form = HexletCode.formFor(template, { method: 'post' }, (f) => {
 //      <textarea cols="20" rows="40" name="job">hexlet</textarea>
 //      <input type="submit" value="Wow">
 //  </form>
+```
 
 ---
 
