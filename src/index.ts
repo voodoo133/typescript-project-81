@@ -1,5 +1,5 @@
-import { FormParams } from "./types";
-import Form from "./form";
+import { FormParams } from "./types.js";
+import Form from "./form.js";
 
 class HexletCode {
     public static formFor(template: Record<string, string>, params: FormParams, cb: (f: Form) => void): string {

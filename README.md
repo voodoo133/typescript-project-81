@@ -74,6 +74,38 @@ const form = HexletCode.formFor(template, { url: '#' }, (f) =>
 // </form>
 ```
 
+Форме можно добавлять кнопки:
+
+```ts
+const form = HexletCode.formFor(template, { method: 'post' }, (f) => {
+  f.input('name');
+  f.input('job');
+  f.submit();
+});
+
+//  <form action="#" method="post">
+//      <label for="name">Name</label>
+//      <input name="name" type="text" value="rob">
+//      <label for="job">Job</label>
+//      <textarea cols="20" rows="40" name="job">hexlet</textarea>
+//      <input type="submit" value="Save">
+//  </form>
+
+
+const form = HexletCode.formFor(template, { method: 'post' }, (f) => {
+  f.input('name');
+  f.input('job');
+  f.submit('Wow');
+});
+
+//  <form action="#" method="post">
+//      <label for="name">Name</label>
+//      <input name="name" type="text" value="rob">
+//      <label for="job">Job</label>
+//      <textarea cols="20" rows="40" name="job">hexlet</textarea>
+//      <input type="submit" value="Wow">
+//  </form>
+
 ---
 
 <details>

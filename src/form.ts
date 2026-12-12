@@ -1,5 +1,5 @@
-import { FormParams, FieldParams } from "./types";
-import Tag from "./tag";
+import { FormParams, FieldParams } from "./types.js";
+import Tag from "./tag.js";
 
 class Form {
 
