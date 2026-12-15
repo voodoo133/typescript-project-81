@@ -2,8 +2,8 @@ import { FormParams, FieldParams } from "./types.js";
 import Tag from "./tag.js";
 
 class Form {
-
     private innerHtml = '';
+    private notAttrParams =  [ 'as', 'label', 'labelHtml' ];
 
     public constructor(private template: Record<string, string>, private params: FormParams) { }
 
@@ -22,11 +22,11 @@ class Form {
     }
 
     public toString() {
-        return new Tag("form", { method: this.params.method ?? 'post', action: this.params.url ?? '#' }, this.innerHtml).toString();
+        return new Tag("form", { action: this.params.url ?? '#', method: this.params.method ?? 'post' }, this.innerHtml).toString();
     }
 
     private getFieldHtml(tag: string, name: string, value: string, fieldParams?: FieldParams) {
-        let html = this.getLabelHtml(name, name.at(0)?.toUpperCase() + name.slice(1));
+        let html = this.getLabelHtml(name, fieldParams);
 
         switch (tag) {
             case 'textarea':
@@ -44,8 +44,14 @@ class Form {
         return html;
     }
 
-    private getLabelHtml(forAttr: string, value: string) {
-        return new Tag('label', { for: forAttr }, value).toString();
+    private getLabelHtml(name: string, fieldParams?: FieldParams) {
+        let value = fieldParams?.label as string;
+        if (!value) value = this.capitalizeFirstLetter(name);
+
+        const labelHtml = fieldParams?.labelHtml as Record<string, string | number>;
+        const attrs: Record<string, string> = { for: name, ...this.getFieldAttrs(labelHtml) };
+
+        return new Tag('label', attrs, value).toString();
     }
 
     private getInputHtml(name: string, value: string, fieldParams?: FieldParams) {
@@ -66,10 +72,14 @@ class Form {
         if (!fieldParams) return elemAttrs;
 
         elemAttrs = Object.fromEntries(
-            Object.entries(fieldParams).filter(([key]) => key !== 'as').map(([key, value]) => [key, value.toString()])
+            Object.entries(fieldParams).filter(([key]) => !this.notAttrParams.includes(key)).map(([key, value]) => [key, value.toString()])
         );
 
         return elemAttrs;
+    }
+
+    private capitalizeFirstLetter(str: string) {
+        return str.at(0)?.toUpperCase() + str.slice(1);
     }
 }
 

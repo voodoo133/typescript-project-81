@@ -3,6 +3,7 @@ interface FormParams {
     method?: string 
 }
 
-type FieldParams = Record<string, string | number> & { as?: 'textarea' };
+
+type FieldParams = Record<string, string | number | Record<string, string | number>>;
 
 export { FormParams, FieldParams };
